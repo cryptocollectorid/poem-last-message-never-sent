@@ -21,7 +21,7 @@ My thumb hovered, then chose the quieter thing:
 delete, delete, until the screen was clean
 as a kitchen after everyone has gone home.
 
-Now the phone remembers what I don't.
+Now the phone remembers what I can't.
 It offers your name when I type the first letter,
 patient as a dog at a door that never opens.
 
@@ -36,6 +36,12 @@ I just never learned how to knock.
 
 
 def main() -> None:
+    # Determinism: POEM is a fixed literal — no randomness, no clock,
+    # no network — so every run writes byte-identical output. The gate
+    # below enforces the bounty limit (1-1000 chars) at runtime and
+    # fails loudly instead of writing an out-of-spec entry.
+    if not 1 <= len(POEM) <= 1000:
+        raise SystemExit(f"poem length {len(POEM)} outside 1-1000 chars")
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="\n") as f:
